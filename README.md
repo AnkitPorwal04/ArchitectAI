@@ -6,17 +6,34 @@ ArchitectAI is an engineering-intelligence platform for builders who can describ
 
 ## Quickstart & Local Development
 
-Run the entire platform with a single command:
+### Prerequisites
+
+- Node.js 22, pnpm 12.8.1 (the version pinned in `package.json`), and Git.
+- Use the workspace lockfile; install a compatible pnpm version if `pnpm --version` differs.
 
 ```bash
-# 1. Install dependencies
-pnpm install
+git clone https://github.com/syedsofiyan2004/ArchitectAI.git
+cd ArchitectAI
+pnpm install --frozen-lockfile
+```
 
-# 2. Start the ArchitectAI cockpit (backend API & web interface)
+### Try the deterministic CLI first
+
+```bash
+pnpm run cli:skeleton
+```
+
+This exercises the contract and knowledge kernel using local fixtures. It prints the resulting engineering contract and requires no paid model endpoint or API key.
+
+### Run the web cockpit
+
+```bash
 pnpm run dev
 ```
 
-Open `http://localhost:3001` in your browser to launch the ArchitectAI Engineering Cockpit.
+Visit `http://127.0.0.1:3001`. Keep the development server bound to loopback. ArchitectAI can run local processes and inspect selected Git workspaces; use a disposable trusted repository for experiments, never production credentials or untrusted repositories. See [Security](SECURITY.md).
+
+The web server supports optional model configuration via environment variables. Do not commit secrets; use the deterministic provider when testing locally.
 
 ---
 
@@ -42,13 +59,16 @@ Open `http://localhost:3001` in your browser to launch the ArchitectAI Engineeri
 ### 5. Premium, Responsive Developer Cockpit (Milestone 2.5)
 - Obsidian/graphite dark design system with disciplined typography and semantic severity badges (Critical, High, Medium, Low).
 - Left workflow navigation rail on desktop, smooth segmented scroll on mobile.
-- Zero horizontal overflow guaranteed across all viewports (from 1920×1080 desktop down to 390×844 mobile).
+- Responsive layouts with automated checks for selected desktop and mobile viewport sizes.
 
 ---
 
 ## Verification & Quality Commands
 
 ```bash
+# Install the browser for UI tests (Linux CI also installs OS dependencies)
+pnpm exec playwright install chromium
+
 # Typecheck all packages
 pnpm run typecheck
 
@@ -75,7 +95,8 @@ pnpm run web:build
 │   ├── knowledge/      # 3-level knowledge repository and authoritative fixtures
 │   ├── providers/      # Provider-neutral model adapters and coding agent gateways
 │   ├── application/    # Analysis use cases, git workspace, task compiler, plan executor
-│   └── evals/          # Deterministic evaluation runner
+│   ├── evals/          # Deterministic evaluation runner
+│   └── verification/   # Verification engines, executors and sandbox abstractions
 ├── apps/
 │   ├── web/            # Premium React 18 cockpit and Express backend
 │   └── cli/            # Deterministic walking skeleton
@@ -85,3 +106,9 @@ pnpm run web:build
 └── artifacts/
     └── ui-review/      # Baseline (before) and post-redesign (after) visual QA screenshots
 ```
+
+## Project status and contributing
+
+ArchitectAI is under active development. Start with the [product north star](docs/PRODUCT_NORTH_STAR.md), [architecture ADRs](docs/adr), and [product backlog](docs/BACKLOG.md). See [Contributing](CONTRIBUTING.md) for development checks and issue guidance, and the [Code of Conduct](CODE_OF_CONDUCT.md) for participation expectations.
+
+**Licensing status:** No root open-source license has been adopted on this branch yet. Public repository visibility is not an open-source license; contact the maintainer before reusing or submitting code beyond GitHub's applicable terms. Broader code contribution and redistribution will be invited after rights and licensing are confirmed.
