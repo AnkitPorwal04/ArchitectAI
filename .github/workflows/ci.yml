@@ -4,7 +4,6 @@ on:
   push:
     branches: [main]
   pull_request:
-    branches: [main]
 
 # Pull requests need read-only repository access for verification.
 permissions:
@@ -37,6 +36,9 @@ jobs:
 
       - name: Typecheck
         run: pnpm run typecheck
+
+      - name: Verify standalone domain package
+        run: bash scripts/verify-domain-package.sh
 
       - name: Build web application
         run: pnpm run web:build

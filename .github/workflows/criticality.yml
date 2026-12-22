@@ -1,0 +1,25 @@
+name: OpenSSF criticality baseline
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/criticality.yml'
+
+permissions:
+  contents: read
+  issues: read
+  pull-requests: read
+
+jobs:
+  score:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Install pinned OpenSSF tool
+        run: go install github.com/ossf/criticality_score/v2/cmd/criticality_score@v2.0.4
+      - name: Measure repository criticality (GitHub signals)
+        env:
+          GITHUB_AUTH_TOKEN: ${{ github.token }}
+        run: '"$(go env GOPATH)/bin/criticality_score" -depsdev-disable -format json https://github.com/syedsofiyan2004/ArchitectAI'
