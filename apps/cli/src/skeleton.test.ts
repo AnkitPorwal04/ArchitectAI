@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { EngineeringContractSchema } from '@architectai/domain';
 import { runWalkingSkeleton } from './skeleton.js';
 
 describe('CLI Walking Skeleton', () => {
@@ -21,5 +22,17 @@ describe('CLI Walking Skeleton', () => {
     expect(result.logMessages.some((m) => m.includes('Step 4:'))).toBe(true);
     expect(result.logMessages.some((m) => m.includes('Step 5:'))).toBe(true);
     expect(result.logMessages.some((m) => m.includes('Step 6:'))).toBe(true);
+  });
+
+  it('produces identical serialized contracts on repeated runs and validates consumer JSON', async () => {
+    const first = await runWalkingSkeleton();
+    const second = await runWalkingSkeleton();
+
+    expect(first.success).toBe(true);
+    expect(second.success).toBe(true);
+    expect(second.contractJson).toBe(first.contractJson);
+    const consumerContract = EngineeringContractSchema.parse(JSON.parse(first.contractJson));
+    expect(consumerContract).toEqual(first.contract);
+    expect(consumerContract.verificationSpecs[0]?.target).toBe(consumerContract.invariants[0]?.id);
   });
 });
