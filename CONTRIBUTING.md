@@ -4,7 +4,7 @@ Thank you for taking an interest in engineering intelligence. Start by searching
 
 ## Before contributing code
 
-Confirm the repository's current license and applicable contribution terms with the maintainer. Until an open-source license has been adopted, please use issues to describe proposed work and obtain permission before submitting code. Only submit material you have the rights to contribute. Follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+The project is licensed under the [MIT License](LICENSE). By submitting a contribution, you confirm that you have the right to contribute it under that license. Preserve third-party notices and licensing requirements. Follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Reproduce locally
 
@@ -27,7 +27,7 @@ Use fixtures, local test workspaces, and non-sensitive inputs. Do not include cr
 ## Propose a change
 
 1. Check existing issues and open PRs to avoid duplicate work. Explain the actual problem, reproduction and intended acceptance criteria.
-2. Once the change is agreed and contribution rights are clear, create a focused branch from `main`. Avoid unrelated refactors or new dependencies where possible.
+2. Once the change is agreed, fork the repository if needed and create a focused branch from `main`. Avoid unrelated refactors or new dependencies where possible.
 3. Keep the domain provider-neutral and UI-neutral. Technology-specific integrations belong behind adapters. Do not hard-code application features into the core.
 4. For behavior changes, include mechanical verification, ideally a regression test. For knowledge changes, record source provenance, version applicability and uncertainty without inventing evidence.
 5. Run relevant commands above and describe which passed, failed or were not run. Do not weaken tests to obtain a pass.

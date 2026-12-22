@@ -6,6 +6,10 @@ on:
   pull_request:
     branches: [main]
 
+# Pull requests need read-only repository access for verification.
+permissions:
+  contents: read
+
 jobs:
   verify:
     name: Verification Gate

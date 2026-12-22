@@ -111,4 +111,6 @@ pnpm run web:build
 
 ArchitectAI is under active development. Start with the [product north star](docs/PRODUCT_NORTH_STAR.md), [architecture ADRs](docs/adr), and [product backlog](docs/BACKLOG.md). See [Contributing](CONTRIBUTING.md) for development checks and issue guidance, and the [Code of Conduct](CODE_OF_CONDUCT.md) for participation expectations.
 
-**Licensing status:** No root open-source license has been adopted on this branch yet. Public repository visibility is not an open-source license; contact the maintainer before reusing or submitting code beyond GitHub's applicable terms. Broader code contribution and redistribution will be invited after rights and licensing are confirmed.
+## License
+
+ArchitectAI's project code is available under the [MIT License](LICENSE). Third-party dependencies and separately attributed materials retain their respective licenses.
