@@ -10,5 +10,20 @@
   },
   "dependencies": {
     "zod": "^3.24.2"
+  },
+  "description": "Provider-neutral runtime schemas for evidence-backed engineering contracts",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/syedsofiyan2004/ArchitectAI.git",
+    "directory": "packages/domain"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
   }
 }
